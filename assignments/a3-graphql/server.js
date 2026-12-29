@@ -22,12 +22,25 @@ const schema = buildSchema(`
     students: [Student]
     student(id: ID!): Student
   }
+
+  type Mutation {
+    addStudent(name: String!, course: String!): Student
+  }
 `);
 
 const root = {
   hello: () => 'Welcome to GraphQL API',
   students: () => students,
-  student: ({ id }) => students.find(s => s.id === id)
+  student: ({ id }) => students.find(s => s.id === id),
+  addStudent: ({ name, course }) => {
+    const newStudent = {
+      id: String(students.length + 1),
+      name,
+      course
+    };
+    students.push(newStudent);
+    return newStudent;
+  }
 };
 
 app.use('/graphql', graphqlHTTP({

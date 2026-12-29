@@ -37,3 +37,33 @@ Open http://localhost:4000/graphql and run:
   }
 }
 ```
+
+## Mutation - addStudent
+
+addStudent takes name and course and adds a new student to the array.
+
+```
+mutation {
+  addStudent(name: "Rohan", course: "ECE") {
+    id
+    name
+    course
+  }
+}
+```
+
+Output:
+
+```
+{
+  "data": {
+    "addStudent": {
+      "id": "3",
+      "name": "Rohan",
+      "course": "ECE"
+    }
+  }
+}
+```
+
+After this, `{ students { id name course } }` shows 3 students.
